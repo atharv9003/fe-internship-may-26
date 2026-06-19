@@ -11,6 +11,7 @@ export function SearchInput({ value, onChange, placeholder = 'Search...' }: Sear
 
   useEffect(() => {
     inputRef.current?.focus()
+
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === '/' && document.activeElement !== inputRef.current) {
         e.preventDefault()
@@ -18,20 +19,35 @@ export function SearchInput({ value, onChange, placeholder = 'Search...' }: Sear
       }
       if (e.key === 'Escape') inputRef.current?.blur()
     }
+
     window.addEventListener('keydown', handleKey)
     return () => window.removeEventListener('keydown', handleKey)
   }, [])
 
+  function handleClear() {
+    onChange('')
+    // Return focus to the input after clearing so the user can immediately
+    // continue typing. Without this, focus lands on the clear button and
+    // the user has to manually re-focus — a poor keyboard/AT experience.
+    inputRef.current?.focus()
+  }
+
   return (
     <div className="relative">
       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-        <svg className="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg
+          className="h-5 w-5 text-gray-400"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
       </div>
       <input
         ref={inputRef}
-        type="text"
+        type="search"
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
@@ -40,11 +56,12 @@ export function SearchInput({ value, onChange, placeholder = 'Search...' }: Sear
       />
       {value && (
         <button
-          onClick={() => onChange('')}
+          onClick={handleClear}
           className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-white transition-colors"
           aria-label="Clear search"
+          type="button"
         >
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>

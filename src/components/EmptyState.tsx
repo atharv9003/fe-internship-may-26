@@ -1,7 +1,7 @@
 export function EmptyState({ query }: { query: string }) {
   return (
     <div className="flex flex-col items-center justify-center py-16 text-center">
-      <div className="text-4xl mb-4">🔍</div>
+      <div className="text-4xl mb-4" aria-hidden="true">🔍</div>
       {query.trim() ? (
         <>
           <p className="text-gray-300 font-medium mb-1">No results for &ldquo;{query.trim()}&rdquo;</p>

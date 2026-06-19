@@ -1,6 +1,6 @@
 export function LoadingState() {
   return (
-    <div className="flex flex-col gap-3" aria-busy="true" aria-label="Loading results">
+    <div role="status" aria-label="Loading results" className="flex flex-col gap-3">
       {Array.from({ length: 5 }).map((_, i) => (
         <div key={i} className="bg-gray-800 rounded-xl p-4 border border-gray-700 animate-pulse">
           <div className="flex items-start justify-between gap-3">
